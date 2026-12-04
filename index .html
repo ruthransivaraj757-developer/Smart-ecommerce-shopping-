@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXELPULSE | Christmas & New Year Sale</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080817;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* SNOWFALL */
+#snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* HEADER */
+header {
+    background: #130e2c;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-bottom: 2px solid #a855f7;
+}
+
+/* PURPLE NEON LOGO */
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    background: linear-gradient(
+        135deg,
+        #e879f9,
+        #9333ea,
+        #4c1d95
+    );
+    border: 2px solid #e9a5ff;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 43px;
+    font-weight: 900;
+    text-shadow: 0 0 15px white;
+    box-shadow:
+        0 0 15px #c026d3,
+        0 0 30px #9333ea,
+        inset 0 0 20px #ffffff66;
+    transform: perspective(500px) rotateY(-15deg);
+    animation: glow 2s infinite alternate;
+}
+
+.logo-name {
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(
+        90deg,
+        #fff2a6,
+        #ffcc33,
+        #ff9900,
+        #fff2a6
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 15px #ffb70066;
+}
+
+.brand-logo small {
+    display: block;
+    color: #d8aaff;
+    letter-spacing: 3px;
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px #c026d3, 0 0 20px #9333ea;
+    }
+    to {
+        box-shadow:
+            0 0 25px #e879f9,
+            0 0 55px #9333ea,
+            inset 0 0 25px white;
+    }
+}
+
+/* NAVIGATION */
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: gold;
+}
+
+.cart {
+    background: linear-gradient(45deg, #8b32d4, #e7a6ff);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 520px;
+    text-align: center;
+    padding: 55px 15px;
+    background: radial-gradient(
+        circle at center,
+        #692b91,
+        #251044,
+        #080817
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 7vw, 75px);
+    color: #ffdb70;
+    margin: 25px 0;
+    text-shadow: 0 5px 0 #8e5011, 0 0 35px gold;
+    animation: shine 2s infinite alternate;
+}
+
+@keyframes shine {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.5); }
+}
+
+.hero h2 {
+    font-size: 30px;
+}
+
+.hero p {
+    margin: 15px;
+    font-size: 18px;
+}
+
+.sale {
+    color: #ffcc55;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.shop-btn {
+    background: linear-gradient(45deg, gold, orange);
+    border: 0;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 20px;
+    box-shadow: 0 0 25px gold;
+    transition: .3s;
+}
+
+.shop-btn:hover {
+    transform: scale(1.12);
+}
+
+#timer {
+    color: #ffe58a;
+    font-weight: bold;
+    margin: 20px;
+}
+
+/* CHRISTMAS TREES */
+.tree-area {
+    display: flex;
+    justify-content: space-around;
+    align-items: end;
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+.tree {
+    font-size: 65px;
+    filter: drop-shadow(0 0 15px #1aff8c);
+    animation: sway 3s ease-in-out infinite alternate;
+    transform: perspective(300px) rotateY(-12deg);
+}
+
+.tree:nth-child(2) {
+    font-size: 90px;
+    animation-delay: .5s;
+}
+
+.tree:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes sway {
+    from { transform: perspective(300px) rotateY(-12deg); }
+    to { transform: perspective(300px) rotateY(12deg); }
+}
+
+/* PRODUCTS */
+.products {
+    padding: 45px 5%;
+    text-align: center;
+}
+
+.products h2 {
+    color: #ffdb70;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filters button {
+    background: #271545;
+    border: 1px solid #ad70ed;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 22px;
+    cursor: pointer;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #a855f7;
+}
+
+.search-box {
+    width: min(400px, 90%);
+    padding: 13px;
+    border-radius: 25px;
+    border: 2px solid #a855f7;
+    outline: none;
+    margin: 15px;
+    font-size: 15px;
+}
+
+/* PRODUCT GRID */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg, #291943, #100d25);
+    border: 1px solid #7044a2;
+    border-radius: 17px;
+    padding: 15px;
+    transition: .35s;
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    transform: perspective(800px) rotateY(5deg) translateY(-10px);
+    box-shadow: 0 15px 30px #7136ad;
+}
+
+.card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: white;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.category-label {
+    color: #d9a7ff;
+    font-size: 12px;
+}
+
+.price {
+    color: #ffda65;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.old-price {
+    color: #aaa;
+    text-decoration: line-through;
+    font-size: 13px;
+}
+
+.discount {
+    display: inline-block;
+    background: #e43b79;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.card button {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 22px;
+    background: linear-gradient(45deg, #a855f7, #7136d0);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.card button:hover {
+    background: gold;
+    color: black;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 40px 15px;
+    background: #130e2c;
+    border-top: 2px solid purple;
+}
+
+footer h2 {
+    color: gold;
+    margin-bottom: 12px;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .hero {
+        padding: 40px 10px;
+    }
+
+    .tree {
+        font-size: 45px;
+    }
+
+    .logo-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 36px;
+    }
+
+    .brand-logo {
+        gap: 8px;
+    }
+
+    .brand-logo small {
+        letter-spacing: 2px;
+        font-size: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<!-- HEADER WITH NEW LOGO -->
+<header>
+
+    <div class="brand-logo">
+        <div class="logo-icon">P</div>
+
+        <div>
+            <div class="logo-name">PIXELPULSE</div>
+            <small>YOUR WORLD. YOUR STYLE.</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#footer">Contact</a>
+    </nav>
+
+    <div class="cart">
+        🛒 Cart: <span id="cartCount">0</span>
+    </div>
+
+</header>
+
+<!-- CHRISTMAS HERO -->
+<section class="hero" id="home">
+
+    <h2>🎄 WELCOME TO PIXELPULSE 🎄</h2>
+
+    <h1>CHRISTMAS & NEW YEAR 2027</h1>
+
+    <p class="sale">MEGA SALE – UP TO 70% OFF!</p>
+
+    <p>
+        Celebrate the season with amazing products,
+        gifts and special offers!
+    </p>
+
+    <div id="timer">Loading countdown...</div>
+
+    <div class="tree-area">
+        <div class="tree">🎄</div>
+        <div class="tree">🎄</div>
+        <div class="tree">🎄</div>
+    </div>
+
+    <button class="shop-btn"
+    onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        SHOP NOW ✨
+    </button>
+
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+
+    <h2>🎁 PIXELPULSE MEGA COLLECTION 🎁</h2>
+
+    <input
+        class="search-box"
+        id="search"
+        type="text"
+        placeholder="🔍 Search your favourite product..."
+        oninput="renderProducts()"
+    >
+
+    <div class="filters">
+        <button class="active" onclick="setCategory('All',this)">All Products</button>
+        <button onclick="setCategory('Sports Shoes',this)">Sports Shoes</button>
+        <button onclick="setCategory('Casual Shoes',this)">Casual Shoes</button>
+        <button onclick="setCategory('Formal Shoes',this)">Formal Shoes</button>
+        <button onclick="setCategory('Earbuds',this)">Earbuds</button>
+        <button onclick="setCategory('Speakers',this)">Speakers</button>
+        <button onclick="setCategory('Cameras',this)">Cameras</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <p id="noResults" style="display:none;margin:30px">
+        No products found. Try another search.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <h2>🎄 PIXELPULSE 🎄</h2>
+    <p>New Year, New Style, New Happiness!</p>
+    <p>Thank you for shopping with us.</p>
+    <br>
+    <p>© 2026 PIXELPULSE. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+/* PRODUCT DATABASE */
+
+// 45 DIFFERENT SHOES
+const shoes = [
+    "Air Runner Pro","Speed Max Sports","Ultra Boost Runner",
+    "Power Sprint Shoes","Flex Motion Sports","Cloud Walkers",
+    "Street Runner X","Turbo Athletic Shoes","Active Fit Pro",
+    "Velocity Running Shoes","Gym Trainer Pro","Marathon Runner",
+    "Jump Force Shoes","Trail Blazer Sports","Elite Sport Shoes",
+
+    "Classic White Sneakers","Urban Street Sneakers","Canvas Casual Shoes",
+    "Daily Comfort Shoes","Fashion Walk Sneakers","Retro Casual Shoes",
+    "Lightweight Casual Shoes","Street Style Shoes","Weekend Walkers",
+    "Everyday Flex Shoes","Denim Casual Shoes","Urban Comfort Shoes",
+    "Classic Low Top Shoes","Minimalist Sneakers","Premium Casual Shoes",
+
+    "Premium Leather Formal","Oxford Black Shoes","Classic Derby Shoes",
+    "Office Executive Shoes","Luxury Brown Formal","Business Leather Shoes",
+    "Elegant Wedding Shoes","Formal Lace Up Shoes","Corporate Classic Shoes",
+    "Premium Office Wear","Black Leather Oxford","Modern Formal Shoes",
+    "Elegant Slip On Shoes","Executive Brown Derby","Royal Formal Shoes"
+];
+
+// 36 DIFFERENT GADGETS
+const gadgets = [
+    "AirBeat Pro Earbuds","BassX Wireless Earbuds","Crystal Sound Buds",
+    "NeoPods Bluetooth Earbuds","AirTune Mini Earbuds","PowerBass Earbuds",
+    "MusicFlow Pro Earbuds","Ultra Clear Earbuds","Gaming Sound Buds",
+    "Active Noise Cancel Buds","Studio Wireless Earbuds","Smart Touch Earbuds",
+
+    "BoomBox Mini Speaker","Bass Thunder Speaker","Party Sound Pro",
+    "Crystal Bluetooth Speaker","Portable Music Box","Deep Bass Speaker",
+    "RGB Gaming Speaker","360 Surround Speaker","Wireless Party Speaker",
+    "Compact Travel Speaker","Premium Sound Tower","Smart Home Speaker",
+
+    "Digital Zoom Camera","ProShot DSLR Camera","Mini Travel Camera",
+    "Ultra HD Action Camera","Wildlife Zoom Camera","Pocket Vlog Camera",
+    "Instant Print Camera","Mirrorless Pro Camera","Night Vision Camera",
+    "4K Video Camera","Sports Action Cam","Studio Photography Camera"
+];
+
+// PRODUCT IMAGES
+const shoeImages = [
+    "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+    "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500",
+    "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=500",
+    "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500",
+    "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500"
+];
+
+const earbudImages = [
+    "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500",
+    "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500",
+    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+];
+
+const speakerImages = [
+    "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",
+    "https://images.unsplash.com/photo-1608156639585-b3a032ef9689?w=500",
+    "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500"
+];
+
+const cameraImages = [
+    "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500",
+    "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500",
+    "https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?w=500"
+];
+
+let products = [];
+
+// CREATE 45 SHOE PRODUCTS
+shoes.forEach((name,i) => {
+
+    let category = i < 15 ? "Sports Shoes" :
+                   i < 30 ? "Casual Shoes" : "Formal Shoes";
+
+    products.push({
+        name: name,
+        category: category,
+        price: 999 + (i * 100),
+        discount: 30 + (i % 4) * 10,
+        image: shoeImages[i % shoeImages.length]
+    });
+
+});
+
+// CREATE 36 GADGET PRODUCTS
+gadgets.forEach((name,i) => {
+
+    let category = i < 12 ? "Earbuds" :
+                   i < 24 ? "Speakers" : "Cameras";
+
+    let images = i < 12 ? earbudImages :
+                 i < 24 ? speakerImages : cameraImages;
+
+    products.push({
+        name: name,
+        category: category,
+        price: 799 + (i * 250),
+        discount: 25 + (i % 4) * 10,
+        image: images[i % images.length]
+    });
+
+});
+
+let selectedCategory = "All";
+let cartCount = 0;
+
+// DISPLAY PRODUCTS
+function renderProducts() {
+
+    const grid = document.getElementById("productGrid");
+    const search = document.getElementById("search").value.toLowerCase();
+
+    grid.innerHTML = "";
+
+    let filtered = products.filter(p =>
+        (selectedCategory === "All" || p.category === selectedCategory) &&
+        (p.name.toLowerCase().includes(search) ||
+         p.category.toLowerCase().includes(search))
+    );
+
+    document.getElementById("noResults").style.display =
+        filtered.length ? "none" : "block";
+
+    filtered.forEach(p => {
+
+        let finalPrice = Math.round(
+            p.price - (p.price * p.discount / 100)
+        );
+
+        let card = document.createElement("div");
+        card.className = "card";
+
+        let img = document.createElement("img");
+        img.src = p.image;
+        img.alt = p.name;
+        img.loading = "lazy";
+
+        let title = document.createElement("h3");
+        title.textContent = p.name;
+
+        let category = document.createElement("p");
+        category.className = "category-label";
+        category.textContent = p.category;
+
+        let price = document.createElement("p");
+        price.className = "price";
+        price.textContent = "₹" + finalPrice;
+
+        let old = document.createElement("span");
+        old.className = "old-price";
+        old.textContent = " ₹" + p.price;
+
+        price.appendChild(old);
+
+        let discount = document.createElement("span");
+        discount.className = "discount";
+        discount.textContent = p.discount + "% OFF";
+
+        let button = document.createElement("button");
+        button.textContent = "🛒 Add to Cart";
+        button.onclick = () => addCart(p.name);
+
+        card.append(img, title, category, price, discount, button);
+        grid.appendChild(card);
+
+    });
+
+}
+
+// CATEGORY FILTER
+function setCategory(category,button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll(".filters button")
+    .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderProducts();
+}
+
+// ADD TO CART
+function addCart(name) {
+
+    cartCount++;
+
+    document.getElementById("cartCount").textContent = cartCount;
+
+    alert(name + " added to your cart successfully! 🎉");
+}
+
+// SHOW PRODUCTS
+renderProducts();
+
+/* NEW YEAR COUNTDOWN */
+function updateTimer() {
+
+    let target = new Date("January 1, 2027 00:00:00").getTime();
+    let now = new Date().getTime();
+    let distance = target - now;
+
+    if (distance <= 0) {
+        document.getElementById("timer").innerHTML =
+            "🎉 HAPPY NEW YEAR 2027! 🎉";
+        return;
+    }
+
+    let days = Math.floor(distance / 86400000);
+    let hours = Math.floor((distance % 86400000) / 3600000);
+    let minutes = Math.floor((distance % 3600000) / 60000);
+    let seconds = Math.floor((distance % 60000) / 1000);
+
+    document.getElementById("timer").innerHTML =
+        "⏳ " + days + " DAYS : " + hours + " HOURS : " +
+        minutes + " MIN : " + seconds + " SEC";
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+
+/* SNOWFALL ANIMATION */
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let flakes = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 150; i++) {
+    flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 4 + 1,
+        speed: Math.random() * 2 + 0.5,
+        drift: Math.random() * 1 - 0.5,
+        depth: Math.random()
+    });
+}
+
+function snowAnimation() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    flakes.forEach(f => {
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+
+        ctx.fillStyle = "rgba(255,255,255," +
+            (0.4 + f.depth * 0.6) + ")";
+
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "white";
+        ctx.fill();
+
+        f.y += f.speed;
+        f.x += f.drift;
+
+        if (f.y > canvas.height) {
+            f.y = -10;
+            f.x = Math.random() * canvas.width;
+        }
+
+        if (f.x > canvas.width) f.x = 0;
+        if (f.x < 0) f.x = canvas.width;
+
+    });
+
+    requestAnimationFrame(snowAnimation);
+}
+
+snowAnimation();
+
+</script>
+
+</body>
+  </html>
